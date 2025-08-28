@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ThesiScan</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+        font-family: "Segoe UI", sans-serif;
+        position: relative;
+        background: url("TS_bg.jpg") no-repeat center center;
+        background-size: cover;
+      }
+
+      /* Overlay for opacity */
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0.7;
+        z-index: -1;
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .logo {
+        width: 400px;
+        margin-top: -70px;
+        z-index: 2;
+        position: relative;
+      }
+
+      .login-box {
+        position: absolute;
+        top: 60%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background-color: #ffffff;
+        padding: 40px 50px;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        width: 100%;
+        max-width: 400px;
+        text-align: center;
+        z-index: 1;
+      }
+
+      h2 {
+        margin-bottom: 25px;
+        color: #37474f;
+        font-size: 28px;
+      }
+
+      input[type="text"],
+      input[type="password"] {
+        width: 100%;
+        padding: 12px 15px;
+        margin-bottom: 20px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 16px;
+      }
+
+      .login-button {
+        width: 100%;
+        padding: 12px;
+        font-size: 16px;
+        border: none;
+        border-radius: 8px;
+        background-color: #0288d1;
+        color: white;
+        cursor: pointer;
+        transition: background-color 0.3s;
+      }
+
+      .login-button:hover {
+        background-color: #0277bd;
+      }
+
+      .back-link,
+      .forgot-password {
+        margin-top: 10px;
+        display: block;
+        color: #0288d1;
+        text-decoration: none;
+        font-size: 14px;
+      }
+
+      .back-link:hover,
+      .forgot-password:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Logo -->
+    <img src="TS_loginlg.png" alt="ThesiScan Logo" class="logo" />
+
+    <!-- Login Box -->
+    <div class="login-box">
+      <h2>Student Login</h2>
+      <form id="loginForm">
+        <input type="text" placeholder="Username" required />
+        <input type="password" placeholder="Password" required />
+        <button type="submit" class="login-button">Login</button>
+      </form>
+      <a href="studForgotPass.html" class="forgot-password">Forgot Password?</a>
+      <a href="roleScreen.html" class="back-link">← Back to role selection</a>
+    </div>
+
+    <script>
+      document
+        .getElementById("loginForm")
+        .addEventListener("submit", function (event) {
+          event.preventDefault();
+          window.location.href = "studentDashboard.html";
+        });
+    </script>
+  </body>
+</html>

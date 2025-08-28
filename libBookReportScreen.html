@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Book Report - ThesiScan</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background-color: #f5f5f5;
+      height: 100vh;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 70px;
+      height: 100vh;
+      background-color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: width 0.3s ease;
+      border-right: 1px solid #ddd;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      overflow: hidden;
+    }
+
+    .sidebar:hover {
+      width: 250px;
+      align-items: flex-start;
+    }
+
+    .sidebar .logo {
+      width: 100%;
+      height: 80px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      transition: padding-left 0.3s ease, justify-content 0.3s ease;
+    }
+
+    .sidebar:hover .logo {
+      justify-content: flex-start;
+      padding-left: 20px;
+    }
+
+    .sidebar .logo img {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+    }
+
+    .logo-text {
+      position: absolute;
+      left: 80px;
+      color: #0288D1;
+      font-weight: 600;
+      font-size: 18px;
+      white-space: nowrap;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .sidebar:hover .logo-text {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .nav-links, .logout-link {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+
+    .sidebar:hover .nav-links,
+    .sidebar:hover .logout-link {
+      align-items: flex-start;
+      padding-left: 20px;
+    }
+
+    .sidebar a {
+      color: #0288D1;
+      font-weight: 600;
+      text-decoration: none;
+      margin: 8px 0;
+      display: flex;
+      align-items: center;
+      font-size: 18px;
+      padding: 10px;
+      border-radius: 8px;
+      width: calc(100% - 20px);
+      justify-content: flex-start;
+      transition: background 0.3s ease;
+    }
+
+    .sidebar a:hover {
+      background-color: #e1f5fe;
+    }
+
+    .sidebar a i {
+      font-size: 20px;
+      min-width: 25px;
+      text-align: center;
+      color: #0288D1;
+    }
+
+    .link-text {
+      margin-left: 15px;
+      white-space: nowrap;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .sidebar:hover .link-text {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Main content */
+    .main-content {
+      margin-left: 70px;
+      padding: 80px 40px 40px 40px;
+      flex: 1;
+      transition: margin-left 0.3s ease;
+    }
+
+    .sidebar:hover ~ .main-content {
+      margin-left: 250px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 20px 0;
+    }
+
+    .page-title {
+      font-size: 24px;
+      font-weight: 600;
+      color: #0288D1;
+      text-align: left;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-bar input {
+      padding: 8px 12px;
+      width: 200px;
+      border-radius: 20px;
+      border: 1px solid #ccc;
+      outline: none;
+    }
+
+    .search-bar button {
+      padding: 8px 16px;
+      background-color: #0288D1;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.2s;
+    }
+
+    .search-bar button:hover {
+      background-color: #0277BD;
+    }
+
+    .report-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 30px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .left-section {
+      min-width: 260px;
+      flex: 1;
+    }
+
+    .stat-box {
+      display: inline-block;
+      background-color: #abcbf5;
+      padding: 10px 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .chart-container {
+      width: 600px;
+      height: 400px;
+      background-color: #ffffff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      padding: 12px;
+    }
+
+    th {
+      background-color: #0288D1;
+      color: white;
+      text-align: left;
+    }
+
+    td {
+      background-color: #fff;
+    }
+
+    td:last-child {
+      text-align: center;
+    }
+
+    canvas {
+      width: 100% !important;
+      height: 100% !important;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        position: fixed;
+        height: 100vh;
+        z-index: 999;
+      }
+
+      .main-content {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="logo">
+      <img src="TS_logo.png" alt="Logo" />
+      <span class="logo-text">ThesiScan</span>
+    </div>
+
+    <nav class="nav-links">
+      <a href="librarianDashboard.html"><i class="fas fa-home"></i><span class="link-text">Home</span></a>
+      <a href="libViewProfScreen.html"><i class="fas fa-user"></i><span class="link-text">Profile</span></a>
+      <a href="libBookReportScreen.html"><i class="fas fa-book"></i><span class="link-text">Book Reports</span></a>
+      <a href="libAccSettScreen.html"><i class="fas fa-cog"></i><span class="link-text">Settings</span></a>
+    </nav>
+
+    <div class="logout-link">
+      <a href="roleScreen.html"><i class="fas fa-sign-out-alt"></i><span class="link-text">Logout</span></a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="top-bar">
+      <h3 class="page-title">Book Report</h3>
+      <div class="search-bar">
+        <input type="text" placeholder="Search..." />
+        <button>Search</button>
+      </div>
+    </div>
+
+    <div class="report-container">
+      <div class="left-section">
+        <div class="stat-box">
+          225 <br>
+          <span style="font-size:14px; font-weight:normal;">Total Theses</span>
+        </div>
+
+        <div>
+          <h4 style="margin-bottom: 10px;">Most Viewed Books</h4>
+          <table>
+            <thead>
+              <tr>
+                <th>Book Title</th>
+                <th>Views</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Seismic Retrofitting of Reinforced Concrete Structures</td>
+                <td>149</td>
+              </tr>
+              <tr>
+                <td>Machine Learning for Predictive Maintenance</td>
+                <td>127</td>
+              </tr>
+              <tr>
+                <td>IoT Integration for Smart Campus Applications</td>
+                <td>79</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="chart-container">
+        <canvas id="bookChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chart.js Script -->
+  <script>
+    const ctx = document.getElementById('bookChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: [
+          "Analytical Modeling of Systems",
+          "Application of Neural Networks",
+          "Engineering Project on Aggregates",
+          "Fusion Based Systems",
+          "Reinforced Structures",
+          "IoT Integration",
+          "Machine Learning Applications",
+          "Seismic Retrofitting"
+        ],
+        datasets: [{
+          label: 'Number of Students Who Viewed',
+          data: [26, 47, 59, 43, 38, 79, 127, 149],
+          backgroundColor: '#00cfff'
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          y: {
+            beginAtZero: true,
+            ticks: {
+              stepSize: 20
+            }
+          },
+          x: {
+            ticks: {
+              display: false
+            },
+            grid: {
+              display: false
+            }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
